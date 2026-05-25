@@ -1,0 +1,64 @@
+.details-container {
+  color: white;
+  padding: 40px;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 30px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* CARD LAYOUT */
+.details-card {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* IMAGE */
+.details-card img {
+  width: 350px;
+  border-radius: 15px;
+}
+
+/* TEXT */
+.details-info h1 {
+  margin-bottom: 15px;
+}
+
+.details-info p {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #cbd5f5;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 15px;
+  background: #3b82f6;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.map-link:hover {
+  background: #2563eb;
+}

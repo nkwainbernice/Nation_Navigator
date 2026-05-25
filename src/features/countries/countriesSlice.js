@@ -1,12 +1,12 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-// Fetch countries from API
+// Fetch countries
 export const fetchCountries = createAsyncThunk(
   'countries/fetchCountries',
   async (_, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        'https://restcountries.com/v3.1/all?fields=name,capital,currencies,flags'
+        'https://restcountries.com/v3.1/all?fields=name,capital,currencies,flags,region,subregion,population,languages,timezones,maps'
       );
 
       if (!response.ok) {
@@ -29,29 +29,34 @@ const countriesSlice = createSlice({
     loading: false,
     error: null,
     searchTerm: '',
+    region: 'All',
   },
 
   reducers: {
     setSearchTerm: (state, action) => {
       state.searchTerm = action.payload;
     },
+
+    setRegion: (state, action) => {
+      state.region = action.payload;
+    },
   },
 
   extraReducers: (builder) => {
     builder
-      // pending
+      // loading
       .addCase(fetchCountries.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
 
-      // fulfilled
+      // success
       .addCase(fetchCountries.fulfilled, (state, action) => {
         state.loading = false;
         state.countries = action.payload;
       })
 
-      // rejected
+      // error
       .addCase(fetchCountries.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || 'Something went wrong';
@@ -59,8 +64,6 @@ const countriesSlice = createSlice({
   },
 });
 
-// export actions
-export const { setSearchTerm } = countriesSlice.actions;
-
-// export reducer
+// exports
+export const { setSearchTerm, setRegion } = countriesSlice.actions;
 export default countriesSlice.reducer;

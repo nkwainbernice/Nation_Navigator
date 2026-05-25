@@ -1,34 +1,71 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-
+import { useNavigate } from 'react-router-dom';
+import '../assets/styles/CountryList.css';
 
 const CountryList = () => {
-  const { countries, loading, error, searchTerm } = useSelector((state) => state.countries);
+  const navigate = useNavigate();
 
-  if (loading) {
-    return <div className="country-state">Loading countries...</div>;
-  }
+  const { countries, loading, error, searchTerm, region } = useSelector(
+    (state) => state.countries
+  );
 
-  if (error) {
-    return <div className="country-state error">{error}</div>;
-  }
+  // Filter logic
+  const filteredCountries = countries.filter((country) => {
+    const name = country.name?.common || '';
 
-  const normalizedSearch = searchTerm.trim().toLowerCase();
-  const visibleCountries = normalizedSearch
-    ? countries.filter((country) => country.name.common.toLowerCase().includes(normalizedSearch))
-    : countries;
+    const matchesSearch = name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+    const matchesRegion =
+      region === 'All' || country.region === region;
+
+    return matchesSearch && matchesRegion;
+  });
+
+  // Loading & error states
+  if (loading) return <p className="status">Loading countries...</p>;
+  if (error) return <p className="status error">{error}</p>;
 
   return (
-    <section className="country-list">
-      {visibleCountries.map((country) => (
-        <article key={country.cca3} className="country-card">
-          <img className="country-flag" src={country.flags.svg} alt={country.name.common} />
-          <h3>{country.name.common}</h3>
-          <p><strong>Capital:</strong> {country.capital?.[0] ?? 'N/A'}</p>
-          <p><strong>Currency:</strong> {country.currencies ? Object.keys(country.currencies).join(', ') : 'N/A'}</p>
-        </article>
-      ))}
-    </section>
+    <div className="country-list">
+      {filteredCountries.map((country) => {
+        const currency = country.currencies
+          ? Object.values(country.currencies)[0]?.name
+          : 'N/A';
+
+        return (
+          <div
+            className="country-card"
+            key={country.name.common}
+            onClick={() =>
+              navigate(`/country/${country.name.common}`)
+            }
+          >
+            <img
+              src={country.flags?.png}
+              alt={country.name?.common}
+            />
+
+            <h3>{country.name?.common}</h3>
+
+            <p>
+              <strong>Capital:</strong>{' '}
+              {country.capital?.[0] || 'N/A'}
+            </p>
+
+            <p>
+              <strong>Currency:</strong> {currency}
+            </p>
+
+            <p>
+              <strong>Region:</strong> {country.region}
+            </p>
+          </div>
+        );
+      })}
+    </div>
   );
 };
 
