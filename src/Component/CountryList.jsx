@@ -1,39 +1,43 @@
-import React from 'react';
-import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import '../assets/styles/CountryList.css';
+import React from "react";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import "../assets/styles/CountryList.css";
 
 const CountryList = () => {
   const navigate = useNavigate();
 
-  const { countries, loading, error, searchTerm, region } = useSelector(
-    (state) => state.countries
-  );
+  const { countries, loading, error, searchTerm, region } =
+    useSelector((state) => state.countries);
 
-  // Filter logic
+  // Normalize values to avoid crashes
+  const safeSearch = searchTerm?.toLowerCase() || "";
+  const safeRegion = region || "All";
+
   const filteredCountries = countries.filter((country) => {
-    const name = country.name?.common || '';
+    const name = country.name?.common?.toLowerCase() || "";
 
-    const matchesSearch = name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+    const matchesSearch =
+      safeSearch === "" || name.includes(safeSearch);
 
     const matchesRegion =
-      region === 'All' || country.region === region;
+      safeRegion === "All" ||
+      country.region === safeRegion;
 
     return matchesSearch && matchesRegion;
   });
 
-  // Loading & error states
-  if (loading) return <p className="status">Loading countries...</p>;
-  if (error) return <p className="status error">{error}</p>;
+  if (loading)
+    return <p className="status">Loading countries...</p>;
+
+  if (error)
+    return <p className="status error">{error}</p>;
 
   return (
     <div className="country-list">
       {filteredCountries.map((country) => {
         const currency = country.currencies
           ? Object.values(country.currencies)[0]?.name
-          : 'N/A';
+          : "N/A";
 
         return (
           <div
@@ -51,8 +55,8 @@ const CountryList = () => {
             <h3>{country.name?.common}</h3>
 
             <p>
-              <strong>Capital:</strong>{' '}
-              {country.capital?.[0] || 'N/A'}
+              <strong>Capital:</strong>{" "}
+              {country.capital?.[0] || "N/A"}
             </p>
 
             <p>

@@ -1,20 +1,33 @@
-import React from 'react';
-import '../assets/styles/Navbar.css';
+import React, { useState } from "react";
+import "../assets/styles/Navbar.css";
 
-import Microphone from './Microphone';
+import Microphone from "./Microphone";
+import SettingsPanel from "./SettingsPanel";
 
 const Navbar = () => {
-  return (
-    <nav className="navbar">
+  const [openSettings, setOpenSettings] = useState(false);
 
-       <h2 className="logo">Nation Explorer</h2>
-      <div className="nav-icons">
-       <Microphone />
-        <span className="icon">⚙</span>
-      </div>
-   
-     
-    </nav>
+  return (
+    <>
+      <nav className="navbar">
+        <h2 className="logo">Nation Explorer</h2>
+
+        <div className="nav-icons">
+          <Microphone />
+
+          <span
+            className="settings-icon"
+            onClick={() => setOpenSettings(true)}
+          >
+            ⚙
+          </span>
+        </div>
+      </nav>
+
+      {openSettings && (
+        <SettingsPanel onClose={() => setOpenSettings(false)} />
+      )}
+    </>
   );
 };
 
