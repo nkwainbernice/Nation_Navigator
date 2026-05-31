@@ -1,7 +1,7 @@
 .hero {
-  height: 250px;
-  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+  height: 400px;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(65, 22, 22, 0.5)),
+    url('https://media.istockphoto.com/id/2185699156/vector/global-connection-network-world-map-and-node-background-for-internet-technology-and.jpg?s=612x612&w=0&k=20&c=lLE9J0suWHvQ3CxFoVZxVeam1iNBA230DhH8ewFjLM0=');
 
   background-size: cover;
   background-position: center;

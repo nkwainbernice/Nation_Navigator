@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 15px 30px;
-  background-color: #0b1d2a;
+  background-color: #0b1d2aaa;
   color: white;
 }
 
@@ -20,4 +20,48 @@
 .logo {
   font-size: 20px;
   font-weight: bold;
+}
+.mic-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+
+  font-size: 1.1rem;
+
+  backdrop-filter: blur(8px);
+
+  transition: 0.3s ease;
+}
+
+.mic-btn:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mic-btn.listening {
+  background: #00c8ff;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 200, 255, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 18px rgba(0, 200, 255, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 200, 255, 0);
+  }
 }
